@@ -23,18 +23,28 @@
       --moon: #60a5fa; --moon-fill: #0e2038; --moon-num: #93c5fd;
       --prison: #2a3344; --prison-edge: #8b9bb4;
       --cage: #1a2230; --cage-edge: #8b9bb4;
+      --die-pip: #0f172a;
+      --tray-bg: #1e293b; --tray-border: #334155;
+      --tray-active-bg: #172033; --tray-active-border: #475569;
+      --chip-bg: #1e293b; --chip-border: #334155; --chip-text: #cbd5e1;
+      --log-bg: #020617; --log-text: #e2e8f0; --log-border: #334155;
     }
     :root[data-theme="daylight"] {
       color-scheme: light;
-      --bg: #d6deea; --text: #1e293b;
-      --board-bg: #92a3bd; --cell: #e9eff7; --cell-edge: #6b7e9b;
-      --corner: #c4d0e0; --corner-edge: #56688a;
-      --panel: #ffffff; --panel-bg: #eef3f9; --border: #aebed4;
-      --die-bg: #ffffff; --die-edge: #475569;
-      --muted: #51617d; --heading: #1d4ed8; --hint: #b45309;
-      --moon: #1d4ed8; --moon-fill: #d4e3fb; --moon-num: #1e3a8a;
-      --prison: #9aa7bd; --prison-edge: #51617d;
-      --cage: #aab5c8; --cage-edge: #51617d;
+      --bg: #f5efe6; --text: #2d2a24;
+      --board-bg: #d4c8b4; --cell: #f0ece2; --cell-edge: #b8aa94;
+      --corner: #e0d6c4; --corner-edge: #a89880;
+      --panel: #ffffff; --panel-bg: #f5efe6; --border: #d4c8b4;
+      --die-bg: #ffffff; --die-edge: #8a7d6a;
+      --muted: #8a7d6a; --heading: #1a6dd4; --hint: #c97d2d;
+      --moon: #1a6dd4; --moon-fill: #e8e0d0; --moon-num: #1a4a8a;
+      --prison: #d4c8b4; --prison-edge: #8a7d6a;
+      --cage: #e0d6c4; --cage-edge: #8a7d6a;
+      --die-pip: #2d2a24;
+      --tray-bg: #ffffff; --tray-border: #d4c8b4;
+      --tray-active-bg: #f0ece2; --tray-active-border: #b8aa94;
+      --chip-bg: #f0ece2; --chip-border: #d4c8b4; --chip-text: #2d2a24;
+      --log-bg: #f0ece2; --log-text: #2d2a24; --log-border: #d4c8b4;
     }
     :root[data-theme="forest"] {
       color-scheme: dark;
@@ -43,18 +53,32 @@
       --corner: #1c4d3a; --corner-edge: #2f8060;
       --panel: #123227; --panel-bg: #0a1f17; --border: #1f5c45;
       --die-bg: #e2e8f0; --die-edge: #94a3b8;
+      --muted: #5a8a72; --heading: #4ade80; --hint: #fbbf24;
+      --moon: #2dd4bf; --moon-fill: #0a2e1f; --moon-num: #6ee7b7;
+      --prison: #0f3828; --prison-edge: #1f6b48;
+      --cage: #0a2a1a; --cage-edge: #1f6b48;
+      --die-pip: #0f172a;
+      --tray-bg: #123227; --tray-border: #1f5c45;
+      --tray-active-bg: #0c261b; --tray-active-border: #2f8060;
+      --chip-bg: #0c261b; --chip-border: #1f5c45; --chip-text: #d1fae5;
+      --log-bg: #06140e; --log-text: #d1fae5; --log-border: #1f5c45;
     }
     :root[data-theme="dusk"] {
       color-scheme: dark;
-      --bg: #4b5563; --text: #f1f5f9;
-      --board-bg: #59606e; --cell: #7e8696; --cell-edge: #4b5260;
-      --corner: #737b8c; --corner-edge: #525a69;
-      --panel: #374151; --panel-bg: #2d333b; --border: #6b7280;
-      --die-bg: #f0f2f6; --die-edge: #6b7280;
-      --muted: #9ca3af; --heading: #93b0d9; --hint: #d4a030;
-      --moon: #4f7fc7; --moon-fill: #c7d7ec; --moon-num: #234b82;
-      --prison: #7e8696; --prison-edge: #525a69;
-      --cage: #8d95a5; --cage-edge: #525a69;
+      --bg: #3d3850; --text: #e2ddf0;
+      --board-bg: #2d2a3a; --cell: #4a4560; --cell-edge: #5a5570;
+      --corner: #555070; --corner-edge: #6a6580;
+      --panel: #4a4560; --panel-bg: #3d3850; --border: #5a5570;
+      --die-bg: #e2ddf0; --die-edge: #8a82a8;
+      --muted: #8a82a8; --heading: #c4a0f0; --hint: #e8a830;
+      --moon: #9a8cf0; --moon-fill: #2d2a3a; --moon-num: #b8acf8;
+      --prison: #4a4560; --prison-edge: #6a6580;
+      --cage: #3d3850; --cage-edge: #6a6580;
+      --die-pip: #0f172a;
+      --tray-bg: #4a4560; --tray-border: #5a5570;
+      --tray-active-bg: #3d3850; --tray-active-border: #6a6580;
+      --chip-bg: #3d3850; --chip-border: #5a5570; --chip-text: #e2ddf0;
+      --log-bg: #2d2a3a; --log-text: #e2ddf0; --log-border: #5a5570;
     }
     /* Плавная смена темы: переход только цветовых свойств — позиции фишек (cx/cy),
        прозрачность и трансформации не затрагиваются (у них свои переходы/анимации). */
@@ -185,7 +209,7 @@
     .dice { display: inline-flex; gap: calc(var(--die) * .3); perspective: calc(var(--die) * 20); }
     .die { width: var(--die); height: var(--die); }
     .die-body { fill: var(--die-bg); stroke: var(--die-edge); stroke-width: 3; }
-    .die-pip { fill: #0f172a; }
+    .die-pip { fill: var(--die-pip); }
     /* Настоящий 3D-кубик: 6 граней, кувыркается при броске и встаёт нужной гранью */
     .die3d { width: var(--die); height: var(--die); perspective: calc(var(--die) * 20); }
     /* transform-style тут, а сама анимация (вариант/длительность/задержка) —
@@ -271,23 +295,24 @@
     .trays { display: flex; flex-direction: column; gap: .5rem; flex: 0 0 auto; }
     .tray-row {
       display: flex; align-items: center; gap: .5rem;
-      padding: .4rem .5rem; border: 1px solid #1e293b; border-radius: .5rem;
+      padding: .4rem .5rem; border: 1px solid var(--tray-border); border-radius: .5rem;
+      background: var(--tray-bg);
     }
-    .tray-row.active { border-color: #475569; background: #172033; }
+    .tray-row.active { border-color: var(--tray-active-border); background: var(--tray-active-bg); }
     .tray-row .dice { margin-left: auto; }
     .chip {
       display: inline-flex; align-items: center; gap: .3rem;
-      padding: .15rem .5rem; border-radius: .5rem; border: 1px solid #334155;
-      background: #1e293b; color: #cbd5e1; font-size: .85rem;
+      padding: .15rem .5rem; border-radius: .5rem; border: 1px solid var(--chip-border);
+      background: var(--chip-bg); color: var(--chip-text); font-size: .85rem;
     }
     .chip.src { border-color: #f59e0b; cursor: pointer; box-shadow: 0 0 0 1px #f59e0b inset; }
     .chip.dst { border-color: #22c55e; cursor: pointer; box-shadow: 0 0 0 1px #22c55e inset; }
-    .chip.sel { border-color: #e2e8f0; cursor: pointer; box-shadow: 0 0 0 2px #e2e8f0 inset; }
+    .chip.sel { border-color: var(--text); cursor: pointer; box-shadow: 0 0 0 2px var(--text) inset; }
     .dot { width: .7rem; height: .7rem; border-radius: 50%; display: inline-block; }
     /* Каземат плена в лотке (нейтральный цвет) */
     .cage-chip { height: 1.15rem; width: auto; vertical-align: middle; }
-    .cc-body { fill: #0b1220; stroke: #94a3b8; stroke-width: 2; }
-    .cc-bar { stroke: #94a3b8; stroke-width: 1.5; opacity: .55; }
+    .cc-body { fill: var(--board-bg); stroke: var(--muted); stroke-width: 2; }
+    .cc-bar { stroke: var(--muted); stroke-width: 1.5; opacity: .55; }
 
     /* Векторная доска (SVG): занимает оставшееся место, масштабируется квадратом */
     .board-area {
@@ -335,8 +360,8 @@
       stroke: #0009; stroke-width: .05;
       transition: cx var(--move-dur) ease, cy var(--move-dur) ease, opacity .2s ease;
     }
-    .piece.captive { stroke: #cbd5e1; stroke-width: .09; }
-    .cage-count { fill: #0b1220; font-size: .34px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; transition: transform var(--move-dur) ease; }
+    .piece.captive { stroke: var(--muted); stroke-width: .09; }
+    .cage-count { fill: var(--text); font-size: .34px; font-weight: 700; text-anchor: middle; dominant-baseline: central; pointer-events: none; transition: transform var(--move-dur) ease; }
     /* Подсветка ходов и кликабельные зоны */
     /* Панель технического лога партии (отладка) */
     .logbox { position: fixed; inset: 6% 4%; z-index: 50; display: flex; flex-direction: column;
@@ -345,7 +370,7 @@
     .logbox-head .lead { color: var(--muted); font-size: .85rem; flex: 1; }
     .logbox textarea { flex: 1; width: 100%; box-sizing: border-box; resize: none;
       font-family: ui-monospace, monospace; font-size: .8rem; line-height: 1.35;
-      background: #020617; color: #e2e8f0; border: 1px solid #334155; border-radius: .3rem; padding: .4rem; }
+      background: var(--log-bg); color: var(--log-text); border: 1px solid var(--log-border); border-radius: .3rem; padding: .4rem; }
     /* Всплывающая панель настроек (тема/скорость/звук) — поверх партии. */
     .settings-pop {
       position: fixed; top: 3.4rem; left: 50%; transform: translateX(-50%); z-index: 60;
@@ -380,7 +405,7 @@
     .hl-dst { stroke: #22c55e; stroke-width: .09; }
     /* Цель «за обе кости сразу» — зелёная пунктирная (отличать от одиночного хода). */
     .hl-combo { stroke: #22c55e; stroke-width: .08; stroke-dasharray: .18 .12; }
-    .hl-sel { stroke: #e2e8f0; stroke-width: .1; }
+    .hl-sel { stroke: var(--text); stroke-width: .1; }
     .hit { fill: transparent; cursor: pointer; }
     /* Мобильный гамбургер: на узких экранах кнопки управления сворачиваются в ☰. */
     .hamburger-btn { display: none; }
