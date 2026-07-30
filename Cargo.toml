@@ -45,3 +45,16 @@ must_use_candidate = "allow"
 return_self_not_must_use = "allow"
 # Короткие похожие имена (blocker/blocked и т.п.) допустимы.
 similar_names = "allow"
+
+# Профиль размера только для WASM-воркера (frontend/ai-worker). Наследует обычный
+# release, но жмёт бинарник: LTO + codegen-units=1 убирают межмодульные дубликаты,
+# opt-level="z" оптимизирует под размер, panic="abort" + strip выкидывают machinery
+# раскрутки и name-секцию. Не затрагивает server/TUI/Tauri release-сборки.
+[profile.wasm]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
