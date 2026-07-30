@@ -7,7 +7,7 @@
     "frontendDist": "../frontend/dist",
     "devUrl": "http://localhost:8080",
     "beforeDevCommand": "cd frontend && trunk serve",
-    "beforeBuildCommand": "cd frontend && trunk build"
+    "beforeBuildCommand": "sh frontend/build-prod.sh"
   },
   "app": {
     "windows": [
