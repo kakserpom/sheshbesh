@@ -31,6 +31,9 @@ serde = { version = "1", features = ["derive"] }
 # WASM-сборку не влияет: dev-зависимости не тянутся ни в lib, ни к зависимым крейтам.
 [dev-dependencies]
 ctrlc = "3.4"
+# Конвертация обученных MLP-весов f32 → f16 для встраивания в AI-воркер
+# (`cargo run --release --example export_f16`). Сам воркер декодирует f16 вручную.
+half = "2"
 
 [lints.clippy]
 pedantic = { level = "warn", priority = -1 }

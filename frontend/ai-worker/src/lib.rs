@@ -5,10 +5,13 @@ use sheshbesh::{
 };
 use wasm_bindgen::prelude::*;
 
-static MODEL_2P: &[u8] = include_bytes!("../../src/model.bin");
-static MODEL_3P: &[u8] = include_bytes!("../../src/model_3p.bin");
-static MODEL_4P: &[u8] = include_bytes!("../../src/model_4p.bin");
-static MODEL_4P_TEAMS: &[u8] = include_bytes!("../../src/model_4p_teams.bin");
+// MLP-модели встроены в формате f16 (2 байта/вес): это вдвое меньше данных в
+// wasm-бинарнике при пренебрежимо малой ошибке квантования (см. examples/check_f16).
+// Linear-модели крошечные (~1.4 КБ) — оставлены как f32 из src.
+static MODEL_2P: &[u8] = include_bytes!("../models/model_f16.bin");
+static MODEL_3P: &[u8] = include_bytes!("../models/model_3p_f16.bin");
+static MODEL_4P: &[u8] = include_bytes!("../models/model_4p_f16.bin");
+static MODEL_4P_TEAMS: &[u8] = include_bytes!("../models/model_4p_teams_f16.bin");
 static LIN_2P: &[u8] = include_bytes!("../../src/model_lin.bin");
 static LIN_3P: &[u8] = include_bytes!("../../src/model_lin_3p.bin");
 static LIN_4P: &[u8] = include_bytes!("../../src/model_lin_4p.bin");
@@ -56,6 +59,39 @@ fn floats(bytes: &[u8]) -> Vec<f32> {
         .collect()
 }
 
+/// Декод IEEE-754 binary16 → f32 по битовой формуле (для встроенных f16-моделей).
+fn f16_to_f32(h: u16) -> f32 {
+    let sign = (h >> 15) & 1;
+    let exp = (h >> 10) & 0x1f;
+    let frac = h & 0x3ff;
+    let bits = if exp == 0 {
+        if frac == 0 {
+            (sign as u32) << 31
+        } else {
+            let mut e = 1u32;
+            let mut m = frac as u32;
+            while m & 0x400 == 0 {
+                m <<= 1;
+                e -= 1;
+            }
+            m &= 0x3ff;
+            ((sign as u32) << 31) | ((127 - 15 + e) << 23) | (m << 13)
+        }
+    } else if exp == 0x1f {
+        ((sign as u32) << 31) | 0x7f80_0000 | ((frac as u32) << 13)
+    } else {
+        ((sign as u32) << 31) | (((exp as u32) + 127 - 15) << 23) | ((frac as u32) << 13)
+    };
+    f32::from_bits(bits)
+}
+
+fn floats_f16(bytes: &[u8]) -> Vec<f32> {
+    bytes
+        .chunks_exact(2)
+        .map(|c| f16_to_f32(u16::from_le_bytes([c[0], c[1]])))
+        .collect()
+}
+
 fn ai_model_for(algo: Algo, active_len: usize, teams: bool) -> Ai {
     let idx = match (active_len, teams) {
         (4, true) => 3,
@@ -67,7 +103,7 @@ fn ai_model_for(algo: Algo, active_len: usize, teams: bool) -> Ai {
         Algo::Heuristic => Ai::Heuristic(Heuristic),
         Algo::Mlp | Algo::Search => {
             let bytes = [MODEL_2P, MODEL_3P, MODEL_4P, MODEL_4P_TEAMS][idx];
-            Ai::Mlp(MlpValue::from_floats(&floats(bytes)))
+            Ai::Mlp(MlpValue::from_floats(&floats_f16(bytes)))
         }
         Algo::Linear => {
             let bytes = [LIN_2P, LIN_3P, LIN_4P, LIN_4P_TEAMS][idx];
