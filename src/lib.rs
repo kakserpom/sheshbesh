@@ -17,13 +17,6 @@ pub mod state;
 pub mod turn;
 pub mod value;
 
-// Терминальные интерфейсы — только с фичей `tui` (тянут crossterm/ratatui).
-// Без неё крейт остаётся чистым движком, пригодным для компиляции в WASM.
-#[cfg(feature = "tui")]
-pub mod app;
-#[cfg(feature = "tui")]
-pub mod tui;
-
 pub use ai::Heuristic;
 pub use board::{CellKind, PerimeterIdx, Side};
 pub use dice::{DiceRoll, Die};
@@ -39,9 +32,7 @@ pub use moves::{
     forced_six_moves, move_legal, Move, MoveKind, apply, legal_moves, legal_turns,
     legal_turns_remaining, max_pips, remaining_after,
 };
-pub use render::{
-    BOARD_DIM, BOARD_MARGIN, Glyph, board_glyphs, checker_cell, margin_coord, render,
-};
+pub use render::{BOARD_DIM, BOARD_MARGIN, checker_cell, margin_coord};
 pub use search::{DEFAULT_WIDTH, TwoPly, best_turn_2ply};
 pub use state::{Checker, GameState, MoonField, Position};
 pub use turn::{
