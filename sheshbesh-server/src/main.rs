@@ -996,8 +996,9 @@ async fn handle_ws(ws: WebSocket, state: Arc<AppState>) {
                                         if let Some(ref mut session) = lobby.session {
                                             session.game.state =
                                                 apply(&session.game.state, fm);
-                                            let mut remaining = pf.remaining_pips;
-                                            remaining = remaining_after(&remaining, fm.pips);
+                                            // Обязательный ответ — ДОПОЛНИТЕЛЬНЫЙ ход захватчика:
+                                            // кости выкупающего он не тратит.
+                                            let remaining = pf.remaining_pips;
                                             let state_snapshot = session.game.state.clone();
                                             let roll = pf.roll;
 
